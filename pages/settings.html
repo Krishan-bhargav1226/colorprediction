@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ColorPredict — Settings</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner container-wide">
+      <div class="brand">
+        <a href="../index.html" class="logo">ColorPredict</a>
+        <p class="tag muted-small">Settings</p>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-label="Toggle navigation"><span
+          class="hamburger"></span></button>
+      <nav class="top-nav" id="top-nav" role="navigation" aria-label="Main navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="play.html" class="nav-link">Play</a>
+        <a href="wallet.html" class="nav-link">Wallet</a>
+        <a href="history.html" class="nav-link">History</a>
+        <a href="about.html" class="nav-link">How it works</a>
+        <a href="settings.html" class="nav-link active">Settings</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card full">
+      <h1 style="margin-top:0">Settings</h1>
+
+      <!-- Theme Settings -->
+      <div class="card" style="margin-bottom: 16px;">
+        <h3>Appearance</h3>
+        <p class="muted-small">Choose your preferred theme.</p>
+        <button class="btn" id="theme-toggle-btn">Switch Theme</button>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label for="round-duration">Round duration (seconds)</label>
+          <input type="number" id="round-duration" min="5" max="300" value="30" />
+        </div>
+        <div class="col">
+          <label for="history-size">History size</label>
+          <input type="number" id="history-size" min="5" max="200" value="30" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn" id="save-settings">Save settings</button>
+        <button class="btn secondary" id="reset-settings">Reset</button>
+      </div>
+      <div class="status" id="settings-status"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div>© <strong>ColorPredict</strong> — Educational demo</div>
+      <div class="muted-small">Do not use for gambling or real transactions.</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js" defer></script>
+  <script src="../scripts/settings.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ColorPredict — Play</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner container-wide">
+            <div class="brand">
+                <a href="../index.html" class="logo">ColorPredict</a>
+                <p class="tag muted-small">Play · Demo</p>
+            </div>
+            <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-label="Toggle navigation"><span
+                    class="hamburger"></span></button>
+            <nav class="top-nav" id="top-nav" role="navigation" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="play.html" class="nav-link active">Play</a>
+                <a href="wallet.html" class="nav-link">Wallet</a>
+                <a href="history.html" class="nav-link">History</a>
+                <a href="about.html" class="nav-link">How it works</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Wallet Summary -->
+        <section class="card full" id="wallet-card">
+            <div class="row" style="justify-content: space-between;">
+                <div class="badge">Balance: <span id="balance">0</span> Rupees</div>
+                <div class="badge">Game status: <span id="global-status">Idle</span></div>
+                <a href="wallet.html" class="btn secondary" style="text-decoration: none;">Go to Wallet</a>
+            </div>
+        </section>
+
+        <!-- Game selector tabs -->
+        <section class="card full">
+            <div class="tabs" role="tablist">
+                <button class="tab active" data-target="color-panel" role="tab" aria-selected="true">Color
+                    Prediction</button>
+                <button class="tab" data-target="number-panel" role="tab" aria-selected="false">Number
+                    Prediction</button>
+            </div>
+        </section>
+
+        <!-- Color panel -->
+        <section class="card" id="color-panel">
+            <h2>Color prediction (Red / Green / Violet)</h2>
+            <div class="muted-small">Click a color circle to choose. Pick a bet, then start a 10s or 30s round.</div>
+            <div class="row" style="margin-top:12px;align-items:center">
+                <div class="color-pick" id="color-pick">
+                    <button class="circle" data-value="red" style="background:#ef4444" aria-label="Red"></button>
+                    <button class="circle" data-value="green" style="background:#22c55e" aria-label="Green"></button>
+                    <button class="circle" data-value="violet" style="background:rebeccapurple"
+                        aria-label="Violet"></button>
+                </div>
+                <div style="min-width:220px">
+                    <label for="color-bet">Bet amount (Rupees)</label>
+                    <input type="number" id="color-bet" placeholder="e.g., 10" min="1" />
+                </div>
+            </div>
+            <div class="row" style="margin-top:12px;gap:10px">
+                <button class="btn dur-btn" data-duration="10">Play 10s</button>
+                <button class="btn dur-btn" data-duration="30">Play 30s</button>
+                <span class="badge">Timer: <span id="color-timer" class="big-timer">0</span>s</span>
+            </div>
+            <div class="meter"><span id="color-meter"></span></div>
+            <div class="status" id="color-status"></div>
+        </section>
+
+        <!-- Number panel -->
+        <section class="card" id="number-panel" style="display:none">
+            <h2>Number prediction (1–9)</h2>
+            <div class="muted-small">Click a number to choose. Pick a bet, then start a 10s or 30s round.</div>
+            <div class="row" style="margin-top:12px;align-items:flex-start">
+                <div class="num-grid" id="num-grid">
+                    <button class="num" data-value="1">1</button>
+                    <button class="num" data-value="2">2</button>
+                    <button class="num" data-value="3">3</button>
+                    <button class="num" data-value="4">4</button>
+                    <button class="num" data-value="5">5</button>
+                    <button class="num" data-value="6">6</button>
+                    <button class="num" data-value="7">7</button>
+                    <button class="num" data-value="8">8</button>
+                    <button class="num" data-value="9">9</button>
+                </div>
+                <div style="min-width:220px">
+                    <label for="number-bet">Bet amount (Rupees)</label>
+                    <input type="number" id="number-bet" placeholder="e.g., 10" min="1" />
+                </div>
+            </div>
+            <div class="row" style="margin-top:12px;gap:10px">
+                <button class="btn dur-btn" data-duration="10">Play 10s</button>
+                <button class="btn dur-btn" data-duration="30">Play 30s</button>
+                <span class="badge">Timer: <span id="number-timer" class="big-timer">0</span>s</span>
+            </div>
+            <div class="meter"><span id="number-meter"></span></div>
+            <div class="status" id="number-status"></div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container-wide">
+            <div>© <strong>ColorPredict</strong> — Educational demo</div>
+            <div class="muted-small">Do not use for gambling or real transactions.</div>
+        </div>
+    </footer>
+
+    <!-- Win modal + confetti -->
+    <div id="win-modal" class="win-modal" aria-hidden="true" role="dialog" aria-label="Win dialog">
+        <div class="win-backdrop"></div>
+        <div class="win-card">
+            <div id="confetti" class="confetti"></div>
+            <h2 id="win-title">Congratulations!</h2>
+            <p id="win-message">You won <span id="win-payout">0</span> Rupees!</p>
+            <div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
+                <button id="win-close" class="btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loss modal -->
+    <div id="loss-modal" class="win-modal loss-modal" aria-hidden="true" role="dialog" aria-label="Loss dialog">
+        <div class="win-backdrop"></div>
+        <div class="win-card loss-card">
+            <h2 id="loss-title">Better Luck Next Time!</h2>
+            <p id="loss-message">You lost the bet.</p>
+            <div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
+                <button id="loss-close" class="btn danger">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/users.js"></script>
+    <script src="../assets/js/common.js" defer></script>
+    <script src="../scripts/play.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ColorPredict — Wallet</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner container-wide">
+            <div class="brand">
+                <a href="../index.html" class="logo">ColorPredict</a>
+                <p class="tag muted-small">Wallet</p>
+            </div>
+            <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-label="Toggle navigation"><span
+                    class="hamburger"></span></button>
+            <nav class="top-nav" id="top-nav" role="navigation" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="play.html" class="nav-link">Play</a>
+                <a href="wallet.html" class="nav-link active">Wallet</a>
+                <a href="history.html" class="nav-link">History</a>
+                <a href="about.html" class="nav-link">How it works</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card full" id="wallet-card">
+            <h2>Wallet</h2>
+            <div class="row">
+                <div class="badge">Balance: <span id="balance">0</span> Rupees</div>
+            </div>
+            <div class="grid-2" style="margin-top:12px;">
+                <div class="card">
+                    <h3 style="margin-top:0;">Deposit</h3>
+                    <label for="deposit-amount">Amount (Rupees)</label>
+                    <input type="number" id="deposit-amount" placeholder="e.g., 100" min="1" />
+                    <div class="row" style="margin-top:8px;">
+                        <button class="btn success" id="deposit-btn">Deposit</button>
+                        <span class="muted">Adds Rupees to your local wallet.</span>
+                    </div>
+                    <div class="status" id="deposit-status"></div>
+                </div>
+                <div class="card">
+                    <h3 style="margin-top:0;">Withdraw</h3>
+                    <label for="withdraw-amount">Amount (Rupees)</label>
+                    <input type="number" id="withdraw-amount" placeholder="e.g., 50" min="1"
+                        style="margin-bottom: 8px;" />
+
+                    <label for="bank-name">Bank Name</label>
+                    <input type="text" id="bank-name" placeholder="e.g., SBI" style="margin-bottom: 8px;" />
+
+                    <label for="account-number">Account Number</label>
+                    <input type="text" id="account-number" placeholder="e.g., 1234567890" style="margin-bottom: 8px;" />
+
+                    <label for="ifsc-code">IFSC Code</label>
+                    <input type="text" id="ifsc-code" placeholder="e.g., SBIN0001234" />
+
+                    <div class="row" style="margin-top:8px;">
+                        <button class="btn danger" id="withdraw-btn">Withdraw</button>
+                    </div>
+                    <div class="status" id="withdraw-status"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container-wide">
+            <div>© <strong>ColorPredict</strong> — Educational demo</div>
+            <div class="muted-small">Do not use for gambling or real transactions.</div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/users.js"></script>
+    <script src="../assets/js/common.js" defer></script>
+    <script src="../scripts/wallet.js" defer></script>
+</body>
+
+</html>

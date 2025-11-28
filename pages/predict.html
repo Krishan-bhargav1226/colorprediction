@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ColorPredict — Moved</title>
+  <meta http-equiv="refresh" content="0;url=index.html">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card full">
+      <h1>Page moved</h1>
+      <p class="muted-small">This demo has moved to a multi-page layout. Redirecting to <a href="../index.html">index.html</a>…</p>
+      <p class="muted-small">If you bookmarked `predict.html`, update the reference to `index.html` or `play.html`.</p>
+    </section>
+  </main>
+
+      <nav class="top-nav" id="top-nav" role="navigation" aria-label="Main navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#wallet-card" class="nav-link">Play</a>
+        <a href="#history-card" class="nav-link">History</a>
+        <a href="#about-card" class="nav-link">How it works</a>
+        <a href="#settings-card" class="nav-link">Settings</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <!-- Wallet -->
+    <section class="card full" id="wallet-card">
+      <h2>Wallet</h2>
+      <div class="row">
+        <div class="badge">Balance: <span id="balance">0</span> credits</div>
+        <div class="badge">Game status: <span id="global-status">Idle</span></div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="card">
+          <h3 style="margin-top:0;">Deposit</h3>
+          <label for="deposit-amount">Amount</label>
+          <input type="number" id="deposit-amount" placeholder="e.g., 100" min="1" />
+          <div class="row" style="margin-top:8px;">
+            <button class="btn success" id="deposit-btn">Deposit</button>
+            <span class="muted">Adds credits to your local wallet.</span>
+          </div>
+          <div class="status" id="deposit-status"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Withdraw</h3>
+          <label for="withdraw-amount">Amount</label>
+          <input type="number" id="withdraw-amount" placeholder="e.g., 50" min="1" />
+          <div class="row" style="margin-top:8px;">
+            <button class="btn danger" id="withdraw-btn">Withdraw</button>
+            <span class="muted">Removes credits from your local wallet.</span>
+          </div>
+          <div class="status" id="withdraw-status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color prediction -->
+    <section class="card" id="color-card">
+      <h2>Color prediction (Red or Green)</h2>
+      <div class="row">
+        <div class="col">
+          <label for="color-choice">Pick color</label>
+          <select id="color-choice">
+            <option value="red">Red</option>
+            <option value="green">Green</option>
+          </select>
+        </div>
+        <div class="col">
+          <label for="color-bet">Bet amount</label>
+          <input type="number" id="color-bet" placeholder="e.g., 10" min="1" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn" id="color-start">Start 30s round</button>
+        <span class="badge">Timer: <span id="color-timer">0</span>s</span>
+      </div>
+      <div class="meter"><span id="color-meter"></span></div>
+      <div class="status" id="color-status"></div>
+    </section>
+
+    <!-- Number prediction -->
+    <section class="card" id="number-card">
+      <h2>Number prediction (1–9)</h2>
+      <div class="row">
+        <div class="col">
+          <label for="number-choice">Pick number</label>
+          <select id="number-choice">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+            <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+          </select>
+        </div>
+        <div class="col">
+          <label for="number-bet">Bet amount</label>
+          <input type="number" id="number-bet" placeholder="e.g., 10" min="1" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn" id="number-start">Start 30s round</button>
+        <span class="badge">Timer: <span id="number-timer">0</span>s</span>
+      </div>
+      <div class="meter"><span id="number-meter"></span></div>
+      <div class="status" id="number-status"></div>
+    </section>
+
+    <!-- History -->
+    <section class="card full" id="history-card">
+      <h2>History</h2>
+      <div class="muted-small">Recent rounds and results are stored locally for this demo.</div>
+      <div id="history-list" class="status" style="min-height:80px;margin-top:8px;overflow:auto"></div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn secondary" id="clear-history">Clear history</button>
+        <span class="muted">History is kept in your browser's localStorage.</span>
+      </div>
+    </section>
+
+    <!-- About / How it works -->
+    <section class="card full" id="about-card">
+      <h2>How it works</h2>
+      <p class="muted-small">This demo uses cryptographically secure randomness when available (`window.crypto`) and simple payout rules for demonstration. All state lives locally.</p>
+      <ul>
+        <li>Color game: 50/50 payouts (2x) for correct prediction.</li>
+        <li>Number game: 1 in 9 chance — payout shown on win.</li>
+        <li>No network calls; no real funds.</li>
+      </ul>
+    </section>
+
+    <!-- Settings -->
+    <section class="card full" id="settings-card">
+      <h2>Settings</h2>
+      <div class="row">
+        <div class="col">
+          <label for="round-duration">Round duration (seconds)</label>
+          <input type="number" id="round-duration" min="5" max="300" value="30" />
+        </div>
+        <div class="col">
+          <label for="history-size">History size</label>
+          <input type="number" id="history-size" min="5" max="200" value="30" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn" id="save-settings">Save settings</button>
+        <button class="btn secondary" id="reset-settings">Reset</button>
+      </div>
+      <div class="status" id="settings-status"></div>
+    </section>
+
+    <!-- Contact -->
+    <section class="card full" id="contact">
+      <h2>Contact</h2>
+      <p class="muted-small">This is a local demo. For suggestions or improvements, edit the project files or open an issue in your repo.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div>© <strong>ColorPredict</strong> — Educational demo</div>
+      <div class="muted-small">Built for learning and testing UI/logic only. Do not use for gambling or real transactions.</div>
+    </div>
+  </footer>
+
+  <script src="../scripts/app.js" defer></script>
+</body>
+</html>
+

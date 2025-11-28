@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ColorPredict — Home</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner container-wide">
+      <div class="brand">
+        <a href="index.html" class="logo">ColorPredict</a>
+        <p class="tag muted-small">Demo · Educational</p>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-label="Toggle navigation"><span
+          class="hamburger"></span></button>
+      <nav class="top-nav" id="top-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="pages/play.html" class="nav-link">Play</a>
+        <a href="pages/wallet.html" class="nav-link">Wallet</a>
+        <a href="pages/history.html" class="nav-link">History</a>
+        <a href="pages/about.html" class="nav-link">How it works</a>
+        <a href="pages/settings.html" class="nav-link">Settings</a>
+        <a href="pages/contact.html" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card full">
+      <h1 style="margin-top:0">Welcome to ColorPredict</h1>
+      <p class="muted-small">An educational demo that simulates prediction games using local state and secure randomness
+        (when available).</p>
+      <div style="margin-top:12px" class="row">
+        <a class="btn" href="pages/play.html">Play Now</a>
+        <a class="btn secondary" href="pages/about.html">Learn how it works</a>
+        <a class="btn" href="pages/history.html">View History</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>What you'll find</h2>
+      <ul class="muted-small">
+        <li>Play a color prediction (red/green) or number prediction (1–9).</li>
+        <li>Deposit and withdraw demo credits stored in `localStorage`.</li>
+        <li>View a local history of rounds and adjust demo settings.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Quick start</h2>
+      <ol class="muted-small">
+        <li>Open <strong>Play</strong> and deposit some demo credits.</li>
+        <li>Choose a game, pick your bet, and start a round.</li>
+        <li>View results; history is stored locally for review.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div>© <strong>ColorPredict</strong> — Educational demo</div>
+      <div class="muted-small">Do not use for gambling or real transactions.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/users.js"></script>
+  <script src="assets/js/common.js" defer></script>
+</body>
+
+</html>
